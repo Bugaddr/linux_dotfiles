@@ -26,7 +26,7 @@ user_pref("signon.rememberSignons", false); // Disable password manager
 
 /** NETWORKING (DNS-over-HTTPS) **/
 user_pref("network.trr.mode", 3);
-user_pref("network.trr.uri", "https://family.cloudflare-dns.com/dns-query");
+user_pref("network.trr.uri", "https://cloudflare-dns.com/dns-query");
 
 /** GRAPHICS & LINUX/NVIDIA ACCELERATION **/
 user_pref("gfx.webrender.all", true); // Force WebRender (Recommended for NVIDIA)

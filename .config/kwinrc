@@ -6,6 +6,9 @@ Rows=1
 [NightColor]
 Active=true
 
+[Plugins]
+blurEnabled=false
+
 [Tiling][6944e773-9481-461f-9c76-a25c6ecf8631][8eae5cab-8444-4e40-9a61-31cec73ee2aa]
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
@@ -22,11 +25,18 @@ tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"wi
 [Tiling][7ba61138-aff5-41bf-856f-e82f1849d6bf][dfec8e86-6989-41f6-89ac-e77dbf3aba54]
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
+[Tiling][7ba61138-aff5-41bf-856f-e82f1849d6bf][fb9df74c-2b2d-4f94-b02b-9528a299d2ac]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][cabadfdd-4781-4c5d-ad9d-22ca8ac92257][8eae5cab-8444-4e40-9a61-31cec73ee2aa]
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Tiling][da0046e7-bcf8-471c-a7f5-668261fb8659][dfec8e86-6989-41f6-89ac-e77dbf3aba54]
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Wayland]
+VirtualKeyboardMode=1
 
 [Windows]
 FocusStealingPreventionLevel=0

@@ -79,7 +79,7 @@ for f in *; do
 done
 
 ## Nvidia services
-sudo systemctl status nvidia-suspend nvidia-resume nvidia-powerd nvidia-persistenced
+sudo systemctl status nvidia-suspend nvidia-resume nvidia-powerd nvidia-persistenced nvidia-suspend-then-hibernate
 
 ## Efibootmgr
 efibootmgr --create --disk /dev/nvme0n1 --part 5 --label 'Arch linux' --loader '\EFI\Linux\arch-linux.efi' --unicode
@@ -95,8 +95,15 @@ echo 0,0 | sudo tee /sys/module/linuwu_sense/drivers/platform:acer-wmi/acer-wmi/
 ## Start plasma
 /usr/lib/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland
 
-## Nvidia gpu status
+## gpu status
 cat /sys/bus/pci/devices/0000:01:00.0/power/runtime_status
+cat /proc/driver/nvidia/gpus/0000:01:00.0/power
+cat /proc/driver/nvidia/gpus/0000:01:00.0/information
+sudo fuser -v /dev/dri/*
+sudo lsof /dev/nvidia*
+nvidia-smi
+cat /sys/class/drm/card0/device/power_state
+sort /proc/driver/nvidia/params
 
 ## Set wifi region
 sudo iw reg set BO
@@ -146,3 +153,8 @@ echo 127 | sudo tee /sys/class/hwmon/hwmon*/pwm{1,2}
 ## VMSTAT
 vmstat -S M 1
 
+## Display status
+for p in /sys/class/drm/card*/card*-*/status; do echo "$p: $(cat $p)"; done
+
+## Systemctl
+systemctl list-units --state=failed

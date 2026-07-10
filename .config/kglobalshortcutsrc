@@ -271,6 +271,9 @@ switch to next activity=none,none,Switch to Next Activity
 switch to previous activity=none,none,Switch to Previous Activity
 toggle do not disturb=none,none,Toggle do not disturb
 
+[services][net.local.cyclepowerprofile.desktop]
+_launch=Launch (1)
+
 [services][net.local.playerctl-2.desktop]
 _launch=Ctrl+Alt+Right
 

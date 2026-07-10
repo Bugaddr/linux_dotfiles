@@ -2,19 +2,25 @@
 PowerProfile=balanced
 
 [AC][SuspendAndShutdown]
+AutoSuspendAction=2
+LidAction=2
 SleepMode=3
 
 [Battery][Performance]
-PowerProfile=balanced
+PowerProfile=power-saver
 
 [Battery][SuspendAndShutdown]
+AutoSuspendAction=2
+LidAction=2
 SleepMode=3
 
 [LowBattery][Display]
-UseProfileSpecificDisplayBrightness=false
+DisplayBrightness=10
 
 [LowBattery][Performance]
 PowerProfile=power-saver
 
 [LowBattery][SuspendAndShutdown]
+AutoSuspendAction=2
+LidAction=2
 SleepMode=3

@@ -15,9 +15,6 @@ tb() { local p=/sys/devices/system/cpu/intel_pstate/no_turbo; [[ -n $1 ]] && sud
 np() { local p=/sys/module/pcie_aspm/parameters/policy PS3="Set: "; echo "Now: $(<"$p")"; select o in $(tr -d '[]' <"$p"); do [[ -n $o ]] && sudo tee "$p" <<<"$o" >/dev/null && break; done; }
 
 # Alias
-alias nvidia='sudo envycontrol -s nvidia --force-comp --verbose'
-alias hybrid='sudo envycontrol -s hybrid --rtd3 2 --verbose'
-alias intel='sudo envycontrol -s integrated --verbose'
 alias cdtemp='cd $(mktemp -d)'
 alias updatemirror='sudo reflector --protocol https --latest 20 --age 24 --sort rate --verbose --country IN,SG --save /etc/pacman.d/mirrorlist'
 alias wifite='sudo wifite -mac --daemon --kill; sudo airmon-ng stop wlan0mon; sudo systemctl restart NetworkManager'

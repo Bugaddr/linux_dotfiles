@@ -19,3 +19,4 @@
 [alias]
 	bug = !git config user.name \"bugaddr\" && git config user.email \"75427894+Bugaddr@users.noreply.github.com\" && ssh-add -D && ssh-add ~/.ssh/bugaddr
 	jrc = !git config --local user.name \"jrchintu\" && git config --local user.email \"jrchintu@proton.me\" && ssh-add -D && ssh-add ~/.ssh/jrchintu
+	ida = !cd \"${GIT_PREFIX:-.}\" && \"/home/bugaddr/.local/lib/ida-pro-9.4/tools/teams/git-ida\"

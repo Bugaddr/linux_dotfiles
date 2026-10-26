@@ -158,3 +158,6 @@ for p in /sys/class/drm/card*/card*-*/status; do echo "$p: $(cat $p)"; done
 
 ## Systemctl
 systemctl list-units --state=failed
+
+## List sorted extensions
+fd -t f . | awk -F. 'NF>1{print $NF}' | sort | uniq -c | sort -rn

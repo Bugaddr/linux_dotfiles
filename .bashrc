@@ -18,7 +18,7 @@ np() { local p=/sys/module/pcie_aspm/parameters/policy PS3="Set: "; echo "Now: $
 alias cdtemp='cd $(mktemp -d)'
 alias updatemirror='sudo reflector --protocol https --latest 20 --age 24 --sort rate --verbose --country IN,SG --save /etc/pacman.d/mirrorlist'
 alias wifite='sudo wifite -mac --daemon --kill; sudo airmon-ng stop wlan0mon; sudo systemctl restart NetworkManager'
-alias userjs='~/.mozilla/updater.sh -l -s -o ~/.mozilla/user-overrides.js'
+alias userjs='~/.mozilla/prefcleaner.sh; ~/.mozilla/updater.sh -l -s -o ~/.mozilla/user-overrides.js'
 alias changemac='sudo systemctl stop NetworkManager; sudo macchanger -a wlan0; sudo systemctl start NetworkManager'
 alias dot='/usr/bin/git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME"'
 alias dota='dot commit -a -m "$(date)" && ssh-add ~/.ssh/bugaddr && dot push'
@@ -31,6 +31,5 @@ alias unpac='pacman -Qeq | fzf --multi --preview "pacman -Qi {1}" | xargs -ro su
 alias mvenv='python -m venv ./venv'
 alias avenv='source ./venv/bin/activate'
 
-
-# Added by Antigravity CLI installer
-export PATH="/home/bugaddr/.local/bin:$PATH"
+# Keys
+export PDCP_API_KEY='366fef6f-ea82-42cc-afa6-d280b5b02136'

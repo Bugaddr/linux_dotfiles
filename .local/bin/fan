@@ -1,48 +1,168 @@
 #!/bin/bash
-d=$(echo /sys/devices/platform/acer-wmi/hwmon/hwmon*)
+shopt -s nullglob
 
-put()  { echo "$1" | sudo tee "${@:2}" >/dev/null; }
-mode() { put "$1" "$d"/pwm{1,2}_enable; }
+d=""
+hide_cursor=0
+restore_auto=0
+
+find_acer_hwmon() {
+    local h name
+    d=""
+    for h in /sys/devices/platform/acer-wmi/hwmon/hwmon*; do
+        if [[ -r $h/pwm1_enable ]]; then
+            d=$h
+            return 0
+        fi
+    done
+    for h in /sys/class/hwmon/hwmon*; do
+        [[ -r $h/name && -r $h/pwm1_enable ]] || continue
+        read -r name < "$h/name"
+        if [[ $name == acer || $name == acer-wmi ]]; then
+            d=$h
+            return 0
+        fi
+    done
+    return 1
+}
+
+find_cpu_temp() {
+    local h f name label
+    cpu_temp=""
+    for h in /sys/class/hwmon/hwmon*; do
+        [[ -r $h/name ]] || continue
+        read -r name < "$h/name"
+        [[ $name == coretemp ]] || continue
+        for f in "$h"/temp*_label; do
+            [[ -r $f ]] || continue
+            read -r label < "$f"
+            if [[ ${label,,} == *package* && -r ${f%label}input ]]; then
+                cpu_temp="${f%label}input"
+                return 0
+            fi
+        done
+    done
+    for f in /sys/class/hwmon/hwmon*/temp*_label; do
+        [[ -r $f ]] || continue
+        read -r label < "$f"
+        if [[ ${label,,} == *package* && -r ${f%label}input ]]; then
+            cpu_temp="${f%label}input"
+            return 0
+        fi
+    done
+    [[ -r $d/temp1_input ]] && cpu_temp="$d/temp1_input"
+}
+
+mode() {
+    local val=$1
+    shift
+    [[ -e $d/pwm1_enable ]] || find_acer_hwmon || return 1
+    sudo "$@" tee "$d"/pwm{1,2}_enable >/dev/null <<< "$val"
+}
+
+osd() {
+    busctl --user call org.kde.plasmashell /org/kde/osdService \
+        org.kde.osdService showText ss "$1" "$2" >/dev/null
+}
 
 status() {
-    case $(<"$d/pwm1_enable") in
-        0) m=Turbo ;;
-        1) m="Manual $(( $(<"$d/pwm1") * 100 / 255 ))%" ;;
-        2) m=Auto ;;
-        *) m=Unknown ;;
+    local prefix=${1:-} eol=${2:-}
+    local pwm_en pwm mode_str cpu_raw cpu_str gpu_raw gpu_str fan1 fan2
+
+    [[ -r $d/pwm1_enable ]] || find_acer_hwmon || { printf 'acer-wmi hwmon not found\n' >&2; return 1; }
+
+    read -r pwm_en < "$d/pwm1_enable"
+    case $pwm_en in
+        0) mode_str=Turbo ;;
+        1)
+            read -r pwm < "$d/pwm1"
+            mode_str="Manual $(( pwm * 100 / 255 ))%"
+            ;;
+        2) mode_str=Auto ;;
+        *) mode_str=Unknown ;;
     esac
-    l=$(grep -il package /sys/class/hwmon/hwmon*/temp*_label | head -n1)
-    echo "Mode:     $m"
-    echo "CPU Temp: $(( $(<"${l%label}input") / 1000 ))°C"
-    echo "GPU Temp: $(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader 2>/dev/null || echo N/A)°C"
-    echo "Fan 1:    $(<"$d/fan1_input") RPM"
-    echo "Fan 2:    $(<"$d/fan2_input") RPM"
+
+    if [[ ! -v cpu_temp ]] || [[ -n $cpu_temp && ! -r $cpu_temp ]]; then
+        find_cpu_temp
+    fi
+    if [[ -n $cpu_temp && -r $cpu_temp ]]; then
+        read -r cpu_raw < "$cpu_temp"
+        cpu_str="$(( cpu_raw / 1000 ))°C"
+    else
+        cpu_str="N/A"
+    fi
+
+    if [[ ! -r $d/temp2_input ]]; then
+        gpu_str="N/A"
+    elif read -r gpu_raw < "$d/temp2_input" && (( gpu_raw > 0 )); then
+        gpu_str="$(( gpu_raw / 1000 ))°C"
+    else
+        gpu_str="Sleeping"
+    fi
+
+    if [[ -r $d/fan1_input ]] && read -r fan1 < "$d/fan1_input"; then fan1+=" RPM"; else fan1="N/A"; fi
+    if [[ -r $d/fan2_input ]] && read -r fan2 < "$d/fan2_input"; then fan2+=" RPM"; else fan2="N/A"; fi
+
+    printf '%sMode:     %s%s\nCPU Temp: %s%s\nGPU Temp: %s%s\nFan 1:    %s%s\nFan 2:    %s%s\n' \
+        "$prefix" \
+        "$mode_str" "$eol" \
+        "$cpu_str"  "$eol" \
+        "$gpu_str"  "$eol" \
+        "$fan1"     "$eol" \
+        "$fan2"     "$eol"
 }
 
 monitor() {
+    local prefix=""
+    hide_cursor=1
+    printf '\033[?25l'
     while :; do
-        mapfile -t a < <(status)
-        printf '%s\033[K\n' "${a[@]}"
-        read -rst1 && break
-        printf '\033[%dA' "${#a[@]}"
+        status "$prefix" $'\033[K' || break
+        prefix=$'\033[5A'
+        read -rsn1 -t1 && break
     done
 }
 
-case $1 in
-    auto)       mode 2 ;;
-    cool|turbo) trap 'mode 2' EXIT; mode 0; monitor ;;
-    monitor)    monitor ;;
-    status)     status ;;
+cleanup() {
+    (( hide_cursor )) && printf '\033[?25h'
+    (( restore_auto )) && mode 2
+}
+
+find_acer_hwmon || { printf 'acer-wmi hwmon not found\n' >&2; exit 1; }
+
+trap cleanup EXIT
+trap 'exit 130' INT TERM HUP
+
+case ${1:-} in
+    auto)
+        mode 2
+        ;;
+    turbo)
+        mode 0 || exit 1
+        restore_auto=1
+        monitor
+        ;;
+    monitor)
+        monitor
+        ;;
+    status)
+        status
+        ;;
     toggle)
-        grep -q 0 "$d/pwm1_enable" && n=2 m=Auto || n=0 m=Turbo
-        echo $n | sudo -n tee "$d"/pwm{1,2}_enable >/dev/null && notify-send "Fans: $m"
+        read -r cur < "$d/pwm1_enable"
+        if [[ $cur == 0 ]]; then
+            n=2 m=Auto i=battery-profile-balanced
+        else
+            n=0 m=Turbo i=battery-profile-performance
+        fi
+        if mode "$n" -n; then
+            osd "$i" "$m cooling"
+        else
+            osd dialog-error "Fan toggle failed"
+            exit 1
+        fi
         ;;
     *)
-        if [[ $1 =~ ^[0-9]+$ ]] && (( 10#$1 <= 100 )); then
-            mode 1
-            put $(( 10#$1 * 255 / 100 )) "$d"/pwm{1,2}
-        else
-            echo "Usage: fan [auto|toggle|cool|monitor|status|0-100]"
-        fi
+        printf 'Usage: %s {auto|turbo|monitor|status|toggle}\n' "${0##*/}" >&2
+        exit 1
         ;;
 esac

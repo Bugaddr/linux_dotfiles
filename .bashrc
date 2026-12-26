@@ -33,3 +33,9 @@ alias avenv='source ./venv/bin/activate'
 
 # Keys
 export PDCP_API_KEY='366fef6f-ea82-42cc-afa6-d280b5b02136'
+. "$HOME/.cargo/env"
+
+# Golang environment variables (reconFTW)
+export GOROOT=/usr/local/go
+export GOPATH=$HOME/go
+export PATH=$GOPATH/bin:$GOROOT/bin:$HOME/.local/bin:$PATH

@@ -29,8 +29,8 @@ RunPrefix=
 SetEditor=false
 
 [MainWindow]
-1707x960 screen: Height=393
-1707x960 screen: Width=815
+1707x960 screen: Height=431
+1707x960 screen: Width=853
 1707x960 screen: Window-Maximized=true
 2 screens: Window-Maximized=true
 

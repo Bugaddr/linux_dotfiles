@@ -12,6 +12,10 @@ blurEnabled=false
 [Tiling][6944e773-9481-461f-9c76-a25c6ecf8631][8eae5cab-8444-4e40-9a61-31cec73ee2aa]
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
+[Tiling][7ba61138-aff5-41bf-856f-e82f1849d6bf][]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][7ba61138-aff5-41bf-856f-e82f1849d6bf][14e67cf2-314a-43fc-af9f-a3eac9260064]
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 

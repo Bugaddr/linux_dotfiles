@@ -77,7 +77,7 @@ immutability=1
 plugin=org.kde.plasma.kickoff
 
 [Containments][2][Applets][3][Configuration]
-popupHeight=515
+popupHeight=509
 popupWidth=647
 
 [Containments][2][Applets][3][Configuration][ConfigDialog]
@@ -204,6 +204,10 @@ plugin=org.kde.plasma.vault
 
 [Containments][2][Applets][7][Applets][28]
 immutability=1
+plugin=org.kde.plasma.dwellclicker
+
+[Containments][2][Applets][7][Applets][30]
+immutability=1
 plugin=org.kde.plasma.bluetooth
 
 [Containments][2][Applets][7][Applets][8][Configuration]
@@ -242,4 +246,4 @@ DialogWidth=810
 
 [ScreenMapping]
 itemsOnDisabledScreens=
-screenMapping=desktop:/org.kde.kdeconnect.app.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/chromium.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/com.hex_rays.IDA.pro._9_4.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/arduino-ide-v2.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/org.wireshark.Wireshark.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/com.obsproject.Studio.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/Sunscreen.md,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/moisturizer.txt,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/android-studio.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/bruno.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/CNN,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/release_arena_sg-release-1.ovpn,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/sunscreen_ingridient,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/machines_sg-2.ovpn,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/vlc.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/org.kde.kcalc.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/org.torproject.torbrowser-launcher.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/Notes,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/virt-manager.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/org.kde.kinfocenter.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/forms.txt,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/burpsuite-pro.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/org.qbittorrent.qBittorrent.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/firefox.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/org.kde.discover.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/org.kde.dolphin.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/list.txt,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/org.kde.konsole.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/code-oss.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636
+screenMapping=desktop:/org.kde.kcalc.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/code-oss.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/android-studio.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/list.txt,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/firefox.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/org.kde.discover.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/org.torproject.torbrowser-launcher.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/vlc.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/Notes,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/bruno.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/CNN,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/machines_sg-2.ovpn,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/org.qbittorrent.qBittorrent.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/org.kde.konsole.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/virt-manager.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/org.kde.kinfocenter.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/org.kde.dolphin.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/com.obsproject.Studio.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/moisturizer.txt,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/Sunscreen.md,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/org.wireshark.Wireshark.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/sunscreen_ingridient,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/forms.txt,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/release_arena_sg-release-1.ovpn,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/com.hex_rays.IDA.pro._9_4.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/org.kde.kdeconnect.app.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/arduino-ide-v2.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/chromium.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/best_grocery.txt,0,a032c2b8-a89c-4c8b-a023-1d268068c636,desktop:/burpsuite-pro.desktop,0,a032c2b8-a89c-4c8b-a023-1d268068c636

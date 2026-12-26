@@ -1,3 +1,6 @@
+[Annotations]
+annotationToolType=4
+
 [General]
 autoSaveImage=true
 clipboardGroup=PostScreenshotCopyImage
@@ -6,8 +9,13 @@ clipboardGroup=PostScreenshotCopyImage
 quitAfterSaveCopyExport=true
 
 [ImageSave]
-lastImageSaveLocation=file:///home/bugaddr/Pictures/Screenshots/Screenshot_20260930_230106.png
+imageFilenameTemplate=Screenshot_<yyyy><MM><dd>_<HH><mm><ss>-<title>
+lastImageSaveLocation=file:///home/bugaddr/Pictures/Screenshots/Screenshot_20261216_153026.png
 translatedScreenshotsFolder=Screenshots
 
 [VideoSave]
 translatedScreencastsFolder=Screencasts
+videoFilenameTemplate=Screencast_<yyyy><MM><dd>_<HH><mm><ss>_<title>
+
+[ViewerWindow]
+1707x960 screen: Window-Maximized=true
